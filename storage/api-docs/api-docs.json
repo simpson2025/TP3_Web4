@@ -1,0 +1,186 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Location D'Equipements Sportifs",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/signup": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Inscription Utilisateur - Maximum 5 requêtes  par minute",
+                "operationId": "65b7ef1b1e076c033bf91055f53bd9a1",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "first_name": {
+                                        "type": "string",
+                                        "example": "Jhon"
+                                    },
+                                    "last_name": {
+                                        "type": "string",
+                                        "example": "Lenon"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "Lenon@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "Lenon123456789"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "example": "Lenon123456789"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "4181234567"
+                                    }
+                                },
+                                "required": [
+                                    "first_name",
+                                    "last_name",
+                                    "email",
+                                    "password",
+                                    "password_confirmation",
+                                    "phone"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Inscription reussie"
+                    },
+                    "422": {
+                        "description": "Données invalides"
+                    },
+                    "429": {
+                        "description": "Trop de  requêtes "
+                    }
+                }
+            }
+        },
+        "/api/signin": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Connexion utilisateur - Maximum 5 requêtes  par minute",
+                "operationId": "b5cee56757c3c79c5b5f115fdc33f460",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "Lenon@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "Lenon123456789"
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "password"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Connexion réussie"
+                    },
+                    "401": {
+                        "description": "Authentification echouée"
+                    },
+                    "422": {
+                        "description": "Données  invalides"
+                    },
+                    "429": {
+                        "description": "Trop de  requêtes"
+                    }
+                }
+            }
+        },
+        "/api/me": {
+            "get": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Information de l'utilisateur - Maximum 5 requêtes  par minute",
+                "operationId": "9d9bc556f927575aa492a88c28fe5908",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "Utilisateur non  authentifié"
+                    },
+                    "429": {
+                        "description": "Trop de requêtes"
+                    }
+                }
+            }
+        },
+        "/api/refresh": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Renouveler le token de l'utilisateur - Maximum 5 requêtes  par minute",
+                "operationId": "2c27d311a2876560fcb5a754b556cdc5",
+                "responses": {
+                    "201": {
+                        "description": "Nouveau token créé"
+                    },
+                    "401": {
+                        "description": "Utilisateur non authentifié"
+                    },
+                    "429": {
+                        "description": "Trop de requêtes"
+                    }
+                }
+            }
+        },
+        "/api/signout": {
+            "post": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Déconnexion de l'utilisateur - Maximum 5 requêtes  par minute",
+                "operationId": "b46f8611fc7d1123f2a3d573cee661c4",
+                "responses": {
+                    "204": {
+                        "description": "Déconnexion réussie"
+                    },
+                    "401": {
+                        "description": "Utilisateur non authentifié"
+                    },
+                    "429": {
+                        "description": "Trop de requêtes"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentification",
+            "description": "Authentification"
+        }
+    ]
+}
